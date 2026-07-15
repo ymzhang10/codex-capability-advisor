@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Generated capability catalogs are local evidence, not source files.
+catalog.json
+catalog.md
+state.json
+Codex-插件清单.md

@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a scoped improvement to routing, cataloging, or safety.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What capability-selection problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: contract
+    attributes:
+      label: Contract impact
+      options:
+        - No schema or CLI change
+        - Compatible schema revision or CLI addition
+        - Potential breaking change
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Security and privacy considerations
+    validations:
+      required: true
