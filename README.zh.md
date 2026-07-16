@@ -1,10 +1,24 @@
 # Codex 能力顾问
 
-[English](README.md) · [安装指南](docs/INSTALLATION.md) · [命令行参考](docs/CLI.md) · [安全与隐私](docs/SECURITY-PRIVACY.md)
+[English](README.md) · [为什么需要它](docs/WHY-CAPABILITY-ADVISOR.zh.md) · [安装指南](docs/INSTALLATION.md) · [命令行参考](docs/CLI.md) · [安全与隐私](docs/SECURITY-PRIVACY.md)
 
 Codex 能力顾问是一个本地 Codex skill。它会在非简单任务开始前，盘点插件、技能、app 与 MCP 能力，帮助 Codex 区分：当前已经可用、只能部分满足、能力缺失，还是受到认证、权限或运行条件阻塞。
 
 这是独立的社区项目，不是 OpenAI 产品，也不隶属于 OpenAI 或获得 OpenAI 背书。
+
+## 为什么需要它
+
+你有没有在使用 Codex 时，陆续安装了很多个“以后或许用得到”的 Skill，却在真正做项目时想不起自己装过什么？
+
+你有没有明明已经拥有合适的插件，却因为没有想到它，只好重新搜索工具，甚至从头再做一遍？
+
+面对一个新任务，你是否还要手动判断：现有能力够不够、应该组合哪些工具、缺口在哪里，以及外部候选是否安全？
+
+`$capability-advisor` 让 Codex 替你盘点和匹配这些能力。你只需要说明想完成什么，它会先盘点本机插件、技能、app 和 MCP，判断任务属于 `full`、`partial`、`gap` 还是 `blocked`；只有核心能力缺口仍然存在时，才进入保护隐私的只读外部发现。
+
+你不需要记住每个 Skill。Codex 应该知道它什么时候能派上用场。
+
+[阅读完整的项目故事与宣传文案](docs/WHY-CAPABILITY-ADVISOR.zh.md)。
 
 ## 它能做什么
 

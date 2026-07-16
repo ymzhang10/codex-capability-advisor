@@ -1,10 +1,22 @@
 # Codex Capability Advisor
 
-[中文说明](README.zh.md) · [Installation](docs/INSTALLATION.md) · [CLI](docs/CLI.md) · [Security & privacy](docs/SECURITY-PRIVACY.md)
+[中文说明](README.zh.md) · [Why it exists](#why-this-exists) · [Installation](docs/INSTALLATION.md) · [CLI](docs/CLI.md) · [Security & privacy](docs/SECURITY-PRIVACY.md)
 
 Codex Capability Advisor is a local Codex skill that inventories plugins, skills, apps, and MCP capabilities before a non-trivial task is routed. It helps Codex distinguish what is already usable, what is only partially ready, what is missing, and what is blocked.
 
 This is an independent community project. It is not an OpenAI product and is not affiliated with or endorsed by OpenAI.
+
+## Why this exists
+
+Have you installed many Codex skills "for later," only to forget what you already have when a real project begins?
+
+Have you ever searched for a new tool—or rebuilt a workflow from scratch—even though a suitable plugin was already installed?
+
+When a new task arrives, do you know which capabilities are ready, which need to be combined, what is still missing, and whether an external candidate is safe to trust?
+
+`$capability-advisor` helps Codex keep track of those capabilities for you. Describe what you want to accomplish, and it first inventories local plugins, skills, apps, and MCP tools; classifies the task as `full`, `partial`, `gap`, or `blocked`; and only guides privacy-preserving, read-only external discovery when a core gap remains.
+
+You should not have to memorize every installed skill. Codex should know when it is relevant.
 
 ## What it does
 
