@@ -2,7 +2,7 @@
 
 [中文说明](README.zh.md) · [Why it exists](#why-this-exists) · [Installation](docs/INSTALLATION.md) · [CLI](docs/CLI.md) · [Security & privacy](docs/SECURITY-PRIVACY.md)
 
-Codex Capability Advisor is a local Codex skill that inventories plugins, skills, apps, and MCP capabilities before a non-trivial task is routed. It helps Codex distinguish what is already usable, what is only partially ready, what is missing, and what is blocked.
+Codex Capability Advisor is a local capability-routing Skill and Python catalog layer for Codex task Agents. It inventories plugins, skills, apps, and MCP capabilities before a non-trivial task is routed. It is not a standalone Agent: the active main task Agent reads the Skill, queries local evidence, and owns the final routing and execution decision.
 
 This is an independent community project. It is not an OpenAI product and is not affiliated with or endorsed by OpenAI.
 
@@ -28,6 +28,13 @@ You should not have to memorize every installed skill. Codex should know when it
 - Requires explicit user confirmation before installation, enablement, authentication, payment, background services, third-party code execution, or external writes.
 
 The bundled Python CLI creates and queries the local catalog. It does **not** browse the web or install third-party software. External discovery is a policy followed by Codex after local assessment.
+
+## Task and host boundary
+
+- Within the same Codex home, a task Agent can load and use it when `capability-advisor` appears in that runtime's Available Skills. The main task Agent routes each logical task once and owns any later re-evaluation.
+- The execution subagents reuse the shortlist and evidence handed off by the main task Agent; they do not independently rerun capability routing.
+- Follow-ups in existing tasks reuse the prior decision unless the core goal or catalog state changes, or the user asks for a new assessment.
+- In particular, remote Agents and other machines do not inherit this machine's catalog, session visibility, authentication, or runtime-readiness facts. Install the Skill and build a separate local catalog on each host.
 
 ## Requirements
 

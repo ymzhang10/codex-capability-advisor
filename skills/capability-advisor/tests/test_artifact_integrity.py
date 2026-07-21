@@ -606,6 +606,10 @@ class ArtifactIntegrityTests(unittest.TestCase):
             capability_catalog,
             "_publish_artifacts",
             side_effect=AssertionError("fast status published artifacts"),
+        ), mock.patch.object(
+            capability_catalog,
+            "_utc_now",
+            return_value=self.now,
         ):
             code, result = self.invoke_main(
                 [
@@ -625,6 +629,47 @@ class ArtifactIntegrityTests(unittest.TestCase):
         self.assertTrue(result["cheap_source_match"])
         self.assertFalse(result["refresh_required"])
         self.assertEqual(self.snapshot(), before)
+
+    def test_default_status_reports_expired_valid_generation_as_partial(self):
+        self.publish()
+        expired_now = self.now + timedelta(
+            seconds=capability_catalog.FRESH_SECONDS + 1
+        )
+        with mock.patch.object(
+            capability_catalog,
+            "collect_current_catalog",
+            side_effect=AssertionError("fast status called live collection"),
+        ), mock.patch.object(
+            capability_catalog,
+            "discover_codex_cli",
+            side_effect=AssertionError("fast status discovered CLI"),
+        ), mock.patch.object(
+            capability_catalog,
+            "_publish_artifacts",
+            side_effect=AssertionError("fast status published artifacts"),
+        ), mock.patch.object(
+            capability_catalog,
+            "_utc_now",
+            return_value=expired_now,
+        ):
+            code, result = self.invoke_main(
+                [
+                    "status",
+                    "--json",
+                    "--workspace",
+                    str(self.workspace),
+                    "--summary-path",
+                    str(self.summary),
+                ]
+            )
+
+        self.assertEqual(code, 2)
+        self.assertEqual(result["outcome"], "partial")
+        self.assertEqual(result["reason"], "catalog older than 24 hours")
+        self.assertTrue(result["artifact_valid"])
+        self.assertTrue(result["cheap_source_match"])
+        self.assertTrue(result["refresh_required"])
+        self.assertFalse(result["live_checked"])
 
     def test_live_status_reports_source_current_true_false_and_null_without_publish(self):
         self.publish()

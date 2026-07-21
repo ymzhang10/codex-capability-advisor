@@ -11,6 +11,23 @@ The Python code does not make the final `full`, `partial`, `gap`, or `blocked`
 task decision. It supplies ranked evidence; the model reads the complete
 instructions for selected skills and makes the task-level judgment.
 
+## Execution ownership and scope
+
+The active main task Agent reads the Skill instructions, interprets the local
+catalog evidence, and owns the final routing and execution decision. The Python
+layer only collects and ranks local evidence.
+
+The package does not run as a standalone Agent, does not dispatch subagents,
+and has no autonomous loop or cross-task memory. Execution subagents reuse a
+decision handed off by the main task Agent instead of rerunning capability
+routing independently.
+
+Catalog and runtime-readiness evidence is host-local, not cross-host state.
+Remote Agents and other machines must install the Skill and build their own
+catalog; they cannot treat this host's session visibility, authentication, or
+callability as fact. `agents/openai.yaml` is Codex UI metadata for the Skill,
+not the definition of an independent Agent.
+
 ## Data flow
 
 ```text

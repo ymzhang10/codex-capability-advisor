@@ -46,6 +46,20 @@ python3 -m unittest discover -s "$installed/tests"
 Open a new Codex task and confirm that `capability-advisor` appears in the
 available skills list.
 
+### Availability model
+
+- Installation is local to the same Codex home and host where the package was
+  copied.
+- After installation, new tasks reload the available Skill list. Existing tasks
+  can retain an older runtime snapshot, so start a new task after installing or
+  updating the Skill.
+- The main task Agent should route once per logical task. Execution subagents
+  reuse its handed-off shortlist and evidence rather than routing again.
+- This also means other machines and remote Agents do not inherit this
+  installation, catalog, session visibility, authentication, or
+  runtime-readiness facts. Install and validate the Skill separately on every
+  host that needs it.
+
 ## 4. Build the first local catalog
 
 Start with a dry run, then publish only after inspecting the result frame:
@@ -73,22 +87,11 @@ Explicit invocation is always available:
 Use $capability-advisor to assess this non-trivial task before selecting tools.
 ```
 
-For automatic use, add a thin rule like this to
-`${CODEX_HOME:-$HOME/.codex}/AGENTS.md`:
-
-```markdown
-## Capability Routing
-
-- Route each logical task once: for a new non-simple task that requires tool or
-  skill selection, use `$capability-advisor` first.
-- If the user explicitly names a skill or plugin, perform only a lightweight
-  visibility, instruction, and blocker check.
-- Skip simple translation, simple formatting, current time/date, one-line shell
-  syntax, single stable facts, and maintenance of the advisor itself.
-- Allow local refresh and read-only gap research. Require explicit confirmation
-  before installation, configuration, authentication, payment, background
-  services, third-party code execution, or external writes.
-```
+For automatic use, copy the maintained
+[capability-routing example](../examples/AGENTS.capability-routing.md) into
+`${CODEX_HOME:-$HOME/.codex}/AGENTS.md`. The example makes the main task Agent
+the routing owner, tells execution subagents not to reroute, and defines how
+existing tasks and remote Agents are handled.
 
 A closer project-level `AGENTS.md` can refine or override this global default.
 

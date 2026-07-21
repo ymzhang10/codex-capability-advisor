@@ -20,6 +20,8 @@ REQUIRED_FILES = (
     "CONTRIBUTING.md",
     "SECURITY.md",
     "CODE_OF_CONDUCT.md",
+    "docs/ARCHITECTURE.md",
+    "docs/INSTALLATION.md",
     "skills/capability-advisor/SKILL.md",
     "skills/capability-advisor/agents/openai.yaml",
     "skills/capability-advisor/scripts/capability_catalog.py",

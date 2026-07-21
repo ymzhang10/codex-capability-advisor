@@ -2,7 +2,7 @@
 
 [English](README.md) · [为什么需要它](docs/WHY-CAPABILITY-ADVISOR.zh.md) · [安装指南](docs/INSTALLATION.md) · [命令行参考](docs/CLI.md) · [安全与隐私](docs/SECURITY-PRIVACY.md)
 
-Codex 能力顾问是一个本地 Codex skill。它会在非简单任务开始前，盘点插件、技能、app 与 MCP 能力，帮助 Codex 区分：当前已经可用、只能部分满足、能力缺失，还是受到认证、权限或运行条件阻塞。
+Codex 能力顾问是面向 Codex 任务 Agent 的本地能力路由 Skill 与 Python 目录层。它会在非简单任务开始前盘点插件、技能、app 与 MCP 能力。它不是独立 Agent：当前任务的主任务 Agent 读取技能规则、查询本机证据，并负责最终路由与执行判断。
 
 这是独立的社区项目，不是 OpenAI 产品，也不隶属于 OpenAI 或获得 OpenAI 背书。
 
@@ -30,6 +30,13 @@ Codex 能力顾问是一个本地 Codex skill。它会在非简单任务开始�
 - 安装、启用、认证、付费、启动后台服务、运行第三方代码或外部写入前，必须取得用户明确确认。
 
 附带的 Python 命令只负责生成和查询本地目录，**不会**自己联网搜索或安装第三方软件。外部发现是 Codex 在完成本地评估后遵守的工作策略。
+
+## 任务与主机边界
+
+- 同机且使用同一个 Codex home 时，只要任务 Agent 的 Available Skills 中能看到 `capability-advisor`，就可以加载使用；每个逻辑任务仍由主任务 Agent 路由一次，并由它决定是否重新评估。
+- 执行子 Agent 沿用主任务 Agent 交付的候选与证据，不自行重复能力路由。
+- 旧任务或同一任务的后续补充沿用已有结论；只有核心目标或目录状态改变，或用户要求重新评估时才重跑。
+- 远程 Agent 和其他电脑不会继承本机目录、会话可见性、认证或运行就绪度事实；每台主机都要单独安装 Skill 并建立自己的本地目录。
 
 ## 环境要求
 

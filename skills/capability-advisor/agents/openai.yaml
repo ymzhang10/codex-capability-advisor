@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex 能力顾问"
-  short_description: "盘点已安装能力、评估任务适配与缺口，并按需只读发现外部候选。"
-  default_prompt: "使用 $capability-advisor 盘点这个非简单任务的已安装能力，评估适配与缺口，并在核心缺口仍存在时只读查找外部候选。"
+  short_description: "供任务 Agent 使用的本机能力路由：盘点现有能力、适配与缺口。"
+  default_prompt: "当前任务请使用 $capability-advisor 作为本机能力路由 Skill，盘点已安装能力、评估适配与缺口，并只在核心缺口仍存在时只读查找外部候选。"
 policy:
   allow_implicit_invocation: true

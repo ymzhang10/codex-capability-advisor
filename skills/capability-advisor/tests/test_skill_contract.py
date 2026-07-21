@@ -16,6 +16,11 @@ OPENAI_YAML_PATH = SKILL_ROOT / "agents" / "openai.yaml"
 ROUTING_POLICY_PATH = SKILL_ROOT / "references" / "routing-policy.md"
 EXTERNAL_DISCOVERY_PATH = SKILL_ROOT / "references" / "external-discovery.md"
 REGISTRY_SCHEMA_PATH = SKILL_ROOT / "references" / "registry-schema.md"
+README_PATH = REPO_ROOT / "README.md"
+README_ZH_PATH = REPO_ROOT / "README.zh.md"
+ARCHITECTURE_PATH = REPO_ROOT / "docs" / "ARCHITECTURE.md"
+INSTALLATION_PATH = REPO_ROOT / "docs" / "INSTALLATION.md"
+PUBLIC_REPO_VALIDATOR_PATH = REPO_ROOT / "scripts" / "validate_public_repo.py"
 PUBLIC_AGENTS_EXAMPLE_PATH = REPO_ROOT / "examples" / "AGENTS.capability-routing.md"
 BUNDLED_AGENTS_EXAMPLE_PATH = (
     SKILL_ROOT / "tests" / "fixtures" / "AGENTS.capability-routing.md"
@@ -97,6 +102,9 @@ class SkillContractTests(unittest.TestCase):
             text,
             [
                 'display_name: "Codex 能力顾问"',
+                "任务 Agent",
+                "本机能力路由",
+                "当前任务",
                 "已安装",
                 "能力",
                 "缺口",
@@ -285,6 +293,96 @@ else:
                 "不会安装、认证或写入外部系统",
             ],
             "workflow modes and fast status contract",
+        )
+
+    def test_skill_and_routing_policy_define_task_agent_and_host_boundaries(self):
+        _, _, body = self.skill_parts()
+        routing_policy = self.read_required(ROUTING_POLICY_PATH)
+        required_terms = [
+            "主任务 Agent",
+            "执行子 Agent",
+            "同机",
+            "旧任务",
+            "远程 Agent",
+            "核心目标",
+            "目录状态改变",
+            "用户要求重新评估",
+            "不重复路由",
+        ]
+        self.assert_contains_all(body, required_terms, "SKILL task/host boundary")
+        self.assert_contains_all(
+            routing_policy,
+            required_terms,
+            "routing policy task/host boundary",
+        )
+
+    def test_public_docs_define_skill_agent_ownership_and_runtime_scope(self):
+        if not PUBLIC_REPO_VALIDATOR_PATH.is_file():
+            self.skipTest(
+                "public repository documents are not bundled with the installed Skill"
+            )
+
+        readme = self.read_required(README_PATH)
+        readme_zh = self.read_required(README_ZH_PATH)
+        architecture = self.read_required(ARCHITECTURE_PATH)
+        installation = self.read_required(INSTALLATION_PATH)
+
+        self.assert_contains_all(
+            readme,
+            [
+                "local capability-routing Skill",
+                "Python catalog layer",
+                "not a standalone Agent",
+                "can load and use it",
+                "main task Agent",
+                "execution subagents",
+                "existing tasks",
+                "remote Agents",
+                "same Codex home",
+            ],
+            "English README project definition",
+        )
+        self.assert_contains_all(
+            readme_zh,
+            [
+                "面向 Codex 任务 Agent",
+                "本地能力路由 Skill",
+                "Python 目录层",
+                "不是独立 Agent",
+                "可以加载使用",
+                "主任务 Agent",
+                "执行子 Agent",
+                "旧任务",
+                "远程 Agent",
+                "同机",
+            ],
+            "Chinese README project definition",
+        )
+        self.assert_contains_all(
+            architecture,
+            [
+                "## Execution ownership and scope",
+                "main task Agent",
+                "does not run as a standalone Agent",
+                "does not dispatch subagents",
+                "cross-host",
+                "`agents/openai.yaml`",
+            ],
+            "architecture execution boundary",
+        )
+        self.assert_contains_all(
+            installation,
+            [
+                "### Availability model",
+                "same Codex home",
+                "new tasks",
+                "existing tasks",
+                "execution subagents",
+                "other machines",
+                "remote Agents",
+                "route once",
+            ],
+            "installation availability model",
         )
 
     def test_rebuildable_artifact_states_refresh_without_trusting_legacy_rows(self):
@@ -588,6 +686,14 @@ else:
                 "外部写入",
                 "更近的项目级 `AGENTS.md`",
                 "覆盖",
+                "主任务 Agent",
+                "执行子 Agent",
+                "同机",
+                "旧任务",
+                "远程 Agent",
+                "目录状态改变",
+                "用户要求重新评估",
+                "不重复路由",
             ],
             "AGENTS routing example",
         )

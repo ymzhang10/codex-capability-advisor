@@ -20,6 +20,8 @@
 
 这正是 `$capability-advisor` 想解决的问题。
 
+它不是独立运行的 Agent，而是由当前 Codex 任务的主任务 Agent 加载的本地能力路由 Skill；附带的 Python 目录层只提供本机证据，最终任务判断和执行仍由主任务 Agent 负责。
+
 它就像 Codex 的“能力顾问”：
 
 - 自动盘点本机可发现的 Skill、插件、app 和 MCP，并区分安装、启用、认证与缓存状态。
